@@ -10,8 +10,12 @@ const result = spawnSync(process.execPath, [cli, 'legacy-scan', 'src', '--json']
   encoding: 'utf8',
 })
 
-if (result.stdout) process.stdout.write(result.stdout)
-if (result.stderr) process.stderr.write(result.stderr)
+if (result.stdout) {
+  process.stdout.write(result.stdout)
+}
+if (result.stderr) {
+  process.stderr.write(result.stderr)
+}
 if (result.error || result.status !== 0) {
   console.error('Modern Web Guidance scan failed.', result.error ?? '')
   process.exit(1)
@@ -19,9 +23,12 @@ if (result.error || result.status !== 0) {
 
 try {
   const { totalFindings } = JSON.parse(result.stdout)
-  if (!Number.isSafeInteger(totalFindings) || totalFindings < 0)
+  if (!Number.isSafeInteger(totalFindings) || totalFindings < 0) {
     throw new Error('Invalid finding count')
-  if (totalFindings > 0) process.exitCode = 1
+  }
+  if (totalFindings > 0) {
+    process.exitCode = 1
+  }
 } catch (error) {
   console.error('Invalid Modern Web Guidance scan output:', error.message)
   process.exitCode = 1

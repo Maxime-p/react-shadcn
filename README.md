@@ -18,6 +18,12 @@ When explicitly turning the starter into an application:
 The two files are complementary, not alternate copies of AGENTS.md: shared development rules have one source of truth.
 <!-- template-only:end -->
 
+## Development
+
+Use Node.js 24.15 or later in the Node 24 release line and pnpm. Run `pnpm install --frozen-lockfile`, then `pnpm dev` to start the development server. Vite+ is installed locally and powers the development, build, test, lint, and format scripts.
+
+Run `pnpm check` and `pnpm build` before submitting changes.
+
 ## Modern Web Guidance
 
 Install the [Modern Web Guidance skill](https://github.com/GoogleChrome/modern-web-guidance) in each developer's agent environment:

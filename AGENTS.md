@@ -40,7 +40,7 @@ Before maintaining this repository as a reusable template or turning it into a p
 - Verify the requested behavior and affected usages. Check that the solution reuses available building blocks and introduces no avoidable competing implementation.
 - For documentation-only changes, run `pnpm format:check`. For application code, run `pnpm check` and `pnpm build`; the build also checks TypeScript.
 - Add or update behavior tests for meaningful new logic and bug fixes when the risk warrants it. Assert observable outcomes rather than component internals; cover relevant failure cases.
-- Run one unit test file with `pnpm exec vitest run src/path/to/file.test.tsx`, or one browser test file with `pnpm test:e2e e2e/path.spec.ts`.
+- Run one unit test file with `pnpm exec vp test src/path/to/file.test.tsx`, or one browser test file with `pnpm test:e2e e2e/path.spec.ts`.
 - For UI changes, inspect the changed flow in a browser, including relevant viewport sizes, themes, keyboard behavior, and focus. Run affected end-to-end tests with `pnpm test:e2e`.
 - For structural React changes, also run the CI React Doctor check: `pnpm exec react-doctor --blocking warning --no-score`.
 - Choose checks proportionate to the change. `pnpm check` does not include the build, end-to-end tests, or React Doctor. The configured browser tests cover desktop Chromium, not every supported browser or accessibility requirement.

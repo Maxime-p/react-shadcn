@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom/vitest'
-import { afterEach } from 'vitest'
+import { afterEach } from 'vite-plus/test'
 
 class MemoryStorage implements Storage {
   #entries = new Map<string, string>()
