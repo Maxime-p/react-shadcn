@@ -12,6 +12,15 @@ const lint: OxlintConfig = {
     'shadcn/no-unknown-classes': 'error',
     'shadcn/no-arbitrary-values': 'warn',
     'shadcn/require-static-classes': 'warn',
+    'no-restricted-imports': [
+      'error',
+      {
+        paths: ['cn', 'clsx', 'tailwind-merge'].map((name) => ({
+          name,
+          message: "Import cn and ClassValue from '@/lib/utils' to keep one migration point.",
+        })),
+      },
+    ],
   },
   overrides: [
     ...(cloudflare.overrides ?? []),
@@ -22,6 +31,11 @@ const lint: OxlintConfig = {
         'shadcn/no-arbitrary-values': 'off',
         'shadcn/require-static-classes': 'off',
       },
+    },
+    {
+      // The single entry point for class-name utilities.
+      files: ['src/lib/utils.ts'],
+      rules: { 'no-restricted-imports': 'off' },
     },
     {
       // The root element is defined by the application's index.html.

@@ -1,42 +1,24 @@
 import '@testing-library/jest-dom/vitest'
-import { afterEach } from 'vite-plus/test'
+import { cleanup } from '@testing-library/react'
+import { afterEach, vi } from 'vite-plus/test'
 
-class MemoryStorage implements Storage {
-  #entries = new Map<string, string>()
+let prefersDarkScheme = false
 
-  get length() {
-    return this.#entries.size
-  }
-
-  clear() {
-    this.#entries.clear()
-  }
-
-  getItem(key: string) {
-    return this.#entries.get(key) ?? null
-  }
-
-  key(index: number) {
-    return [...this.#entries.keys()][index] ?? null
-  }
-
-  removeItem(key: string) {
-    this.#entries.delete(key)
-  }
-
-  setItem(key: string, value: string) {
-    this.#entries.set(key, value)
-  }
+// jsdom has no matchMedia; tests set the system color scheme through this helper.
+export function setSystemColorScheme(scheme: 'light' | 'dark') {
+  prefersDarkScheme = scheme === 'dark'
 }
 
-const localStorage = new MemoryStorage()
-
-Object.defineProperty(window, 'localStorage', {
-  configurable: true,
-  value: localStorage,
-})
+vi.stubGlobal('matchMedia', (query: string) => ({
+  matches: query === '(prefers-color-scheme: dark)' && prefersDarkScheme,
+  media: query,
+  addEventListener: () => {},
+  removeEventListener: () => {},
+}))
 
 afterEach(() => {
+  cleanup()
+  prefersDarkScheme = false
   document.documentElement.classList.remove('dark')
   localStorage.clear()
 })

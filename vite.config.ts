@@ -11,6 +11,9 @@ export default defineConfig({
     semi: false,
     experimentalSortImports: { enabled: true, newlinesBetween: false },
   },
+  run: {
+    cache: { scripts: true },
+  },
   staged: {
     '*': 'vp check --fix',
   },

@@ -25,17 +25,19 @@ jobs:
       matrix:
         include:
           - name: Check (format, lint, types)
-            command: pnpm exec vp check
+            command: pnpm exec vp check --continue-on-error
           - name: Build
-            command: pnpm build
+            command: pnpm exec vp run build
           - name: Unit tests
-            command: pnpm test
+            command: pnpm exec vp run test
           - name: End-to-end tests
             command: pnpm exec playwright install --with-deps chromium && pnpm test:e2e
           - name: React Doctor
-            command: pnpm exec react-doctor --blocking warning --no-score
+            command: pnpm exec vp run doctor
           - name: Modern Web Guidance
-            command: pnpm web:check
+            command: pnpm exec vp run web:check
+          - name: Dead code (Knip)
+            command: pnpm exec vp run knip
 
     steps:
       - name: Checkout
