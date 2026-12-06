@@ -8,7 +8,7 @@ This repository has two instruction layers: [AGENTS.md](AGENTS.md) contains deve
 
 When explicitly turning the starter into an application:
 
-1. Replace the package name, README introduction, demo content, and matching test assertions with the project's identity and behavior. Update the lockfile through pnpm if package metadata changes require it.
+1. Replace the package name, page title and favicon in `index.html`, README introduction, demo content, and matching test assertions with the project's identity and behavior. Update the lockfile through pnpm if package metadata changes require it. Decide whether the theme toggle stays in the page header, moves to a settings surface, or goes away; it shares the theme logic with the inline script in `index.html`, so keep or remove both together.
 2. Adapt AGENTS.md to real project decisions, including browser support, architecture, and verification requirements. Retain useful quality checks and the Modern Web Guidance setup instructions below.
 3. Remove the entire `template-only` block from AGENTS.md, including its comment markers.
 4. Delete `docs/template-maintenance.md` and replace this entire `template-only` README block with project setup and usage instructions. Remove the comment markers as well.
@@ -20,7 +20,7 @@ The two files are complementary, not alternate copies of AGENTS.md: shared devel
 
 ## Development
 
-Use Node.js 24.15 or later in the Node 24 release line and pnpm. Run `pnpm install --frozen-lockfile`, then `pnpm dev` to start the development server. Vite+ is installed locally and powers the development, build, test, lint, and format scripts.
+Use Node.js 26 (pinned in `.node-version`) and pnpm. Run `pnpm install --frozen-lockfile`, then `pnpm dev` to start the development server. Vite+ is installed locally and powers the development, build, test, lint, and format scripts.
 
 Run `pnpm check` and `pnpm build` before submitting changes.
 

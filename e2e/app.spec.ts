@@ -19,4 +19,12 @@ test.describe('with a dark system theme', () => {
 
     await expect(page.locator('html')).toHaveClass(/dark/)
   })
+
+  test('applies a stored override before the application script runs', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('theme', 'light'))
+    await page.route('**/src/main.tsx', (route) => route.abort())
+    await page.goto('/')
+
+    await expect(page.locator('html')).not.toHaveClass(/dark/)
+  })
 })

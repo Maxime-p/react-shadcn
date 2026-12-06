@@ -49,6 +49,17 @@ function ThemeToggle() {
     document.documentElement.classList.toggle('dark', isDark)
   }, [isDark])
 
+  useEffect(() => {
+    // Storage events fire only in other tabs, keeping every open tab on the same override.
+    function syncStoredTheme(event: StorageEvent) {
+      if (event.key === themeStorageKey || event.key === null) {
+        setStoredTheme(readStoredTheme())
+      }
+    }
+    window.addEventListener('storage', syncStoredTheme)
+    return () => window.removeEventListener('storage', syncStoredTheme)
+  }, [])
+
   function toggleTheme() {
     const nextTheme: Theme = isDark ? 'light' : 'dark'
     const nextStoredTheme = nextTheme === systemTheme ? null : nextTheme

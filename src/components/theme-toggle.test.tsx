@@ -29,6 +29,19 @@ describe('ThemeToggle', () => {
     expect(localStorage.getItem('theme')).toBeNull()
   })
 
+  it('follows an override changed in another tab', () => {
+    render(<ThemeToggle />)
+
+    localStorage.setItem('theme', 'dark')
+    fireEvent(window, new StorageEvent('storage', { key: 'theme' }))
+    expect(document.documentElement).toHaveClass('dark')
+
+    localStorage.removeItem('theme')
+    fireEvent(window, new StorageEvent('storage', { key: 'theme' }))
+    expect(screen.getByRole('button', { name: 'Use dark theme' })).toBeVisible()
+    expect(document.documentElement).not.toHaveClass('dark')
+  })
+
   it('applies a stored override over the system theme', () => {
     setSystemColorScheme('dark')
     localStorage.setItem('theme', 'light')
