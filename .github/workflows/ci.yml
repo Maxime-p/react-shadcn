@@ -14,37 +14,46 @@ concurrency:
 
 jobs:
   ci:
-    name: ${{ matrix.name }}
+    name: CI
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: Check (format, lint, types)
-            command: pnpm exec vp check --continue-on-error
-          - name: Build
-            command: pnpm exec vp run build
-          - name: Unit tests
-            command: pnpm exec vp run test
-          - name: End-to-end tests
-            command: pnpm exec playwright install --with-deps chromium && pnpm test:e2e
-          - name: React Doctor
-            command: pnpm exec vp run doctor
-          - name: Modern Web Guidance
-            command: pnpm exec vp run web:check
-          - name: Dead code (Knip)
-            command: pnpm exec vp run knip
 
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
       - name: Setup Vite+
+        id: setup
         uses: voidzero-dev/setup-vp@v1.22.0
         with:
           node-version-file: .node-version
           cache: true
 
-      - name: ${{ matrix.name }}
-        run: ${{ matrix.command }}
+      # Every check runs once setup succeeded, even after an earlier check failed, so one run reports all failures.
+      - name: Check (format, lint, types)
+        if: &after-setup ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: pnpm exec vp check --continue-on-error
+
+      - name: Unit tests
+        if: *after-setup
+        run: pnpm exec vp run test
+
+      - name: Dead code (Knip)
+        if: *after-setup
+        run: pnpm exec vp run knip
+
+      - name: Modern Web Guidance
+        if: *after-setup
+        run: pnpm exec vp run web:check
+
+      - name: React Doctor
+        if: *after-setup
+        run: pnpm exec vp run doctor
+
+      - name: Build
+        if: *after-setup
+        run: pnpm exec vp run build
+
+      - name: End-to-end tests
+        if: *after-setup
+        run: pnpm exec playwright install --with-deps chromium && pnpm test:e2e
