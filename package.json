@@ -4,8 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "prepare": "vp config --no-agent",
     "dev": "vp dev",
-    "build": "tsc -b && vp build",
+    "build": "vp build",
     "lint": "vp lint .",
     "format": "vp fmt .",
     "format:check": "vp fmt --check .",
@@ -14,7 +15,7 @@
     "test:watch": "vp test watch",
     "test:e2e": "playwright test",
     "web:check": "node scripts/check-modern-web.mjs",
-    "check": "pnpm format:check && pnpm lint && pnpm test && pnpm web:check"
+    "check": "vp check --continue-on-error && pnpm test && pnpm web:check"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

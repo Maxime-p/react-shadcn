@@ -5,11 +5,14 @@ import { defineConfig } from 'vite-plus'
 import lint from './oxlint.config'
 
 export default defineConfig({
-  lint,
+  lint: { ...lint, options: { typeAware: true, typeCheck: true } },
   fmt: {
     singleQuote: true,
     semi: false,
     experimentalSortImports: { enabled: true, newlinesBetween: false },
+  },
+  staged: {
+    '*': 'vp check --fix',
   },
   plugins: [
     react(),

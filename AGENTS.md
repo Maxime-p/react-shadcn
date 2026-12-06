@@ -38,8 +38,9 @@ Before maintaining this repository as a reusable template or turning it into a p
 ## Definition of done
 
 - Verify the requested behavior and affected usages. Check that the solution reuses available building blocks and introduces no avoidable competing implementation.
-- For documentation-only changes, run `pnpm format:check`. For application code, run `pnpm check` and `pnpm build`; the build also checks TypeScript.
+- For documentation-only changes, run `pnpm format:check`. For application code, run `pnpm check` and `pnpm build`; type errors are reported by `pnpm check`.
 - Add or update behavior tests for meaningful new logic and bug fixes when the risk warrants it. Assert observable outcomes rather than component internals; cover relevant failure cases.
+- `pnpm check` runs `vp check --continue-on-error` (format, lint, and type checks), then unit tests and `web:check`. A pre-commit hook (`.vite-hooks/pre-commit`, installed by `pnpm install` through `vp config`) runs `vp staged`, which applies `vp check --fix` to staged files. To run Vite+ static checks directly, use `pnpm exec vp check --continue-on-error` (also works with `--fix`) so every enabled check runs instead of stopping at the first failure.
 - Run one unit test file with `pnpm exec vp test src/path/to/file.test.tsx`, or one browser test file with `pnpm test:e2e e2e/path.spec.ts`.
 - For UI changes, inspect the changed flow in a browser, including relevant viewport sizes, themes, keyboard behavior, and focus. Run affected end-to-end tests with `pnpm test:e2e`.
 - For structural React changes, also run the CI React Doctor check: `pnpm exec react-doctor --blocking warning --no-score`.
